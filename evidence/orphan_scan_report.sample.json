@@ -1,0 +1,18 @@
+{
+  "drill": "orphan_scan",
+  "executed_at": "2026-12-08T05:01:39.048020+00:00",
+  "scan_is_read_only": true,
+  "deletions_performed": 0,
+  "orphan_classes": {
+    "db_only": [
+      "attachments/orphan-db-only-sample.pdf"
+    ],
+    "object_only": [
+      "avatars/orphan-object-only-sample.png"
+    ]
+  },
+  "counts": {
+    "db_only": 1,
+    "object_only": 1
+  }
+}

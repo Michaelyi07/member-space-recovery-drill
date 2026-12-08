@@ -1,0 +1,21 @@
+{
+  "drill": "redis_flush",
+  "flushed_at": "2026-12-08T05:02:16.410057+00:00",
+  "flushed_db_size": 7,
+  "seeded": {
+    "cache_keys": 3,
+    "session_keys": 2,
+    "rate_limit_keys": 1,
+    "queue_keys": 1
+  },
+  "recovery_seconds": 0.409,
+  "budget_seconds": 300.0,
+  "pass": true,
+  "cache_keys_rebuilt": 1,
+  "relogin_impact": {
+    "scope": "all session:* holders",
+    "sessions_lost": 2,
+    "user_action": "re-login required; rate_limit:* and queue:* must be re-seeded by their owning subsystems"
+  },
+  "executed_at": "2026-12-08T05:02:16.820202+00:00"
+}
