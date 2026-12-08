@@ -70,11 +70,11 @@ def test_session_loss_requires_relogin(probe_client, drill_redis):
 def test_probe_failing_at_deadline_raises_not_passes():
     """Boundary: a probe that never recovers must raise, never pass silently.
 
-    Uses a real (non-ASGI) client against an unreachable local port so every
-    probe call fails until the deadline.
+    Uses a real (non-ASGI) client against a reserved, non-resolvable host
+    (RFC 2606 .invalid) so every probe call fails until the deadline.
     """
     import time
-    unreachable = httpx.Client(base_url="http://127.0.0.1:1", timeout=0.5)
+    unreachable = httpx.Client(base_url="http://probe-unreachable.invalid", timeout=0.5)
     t0 = time.monotonic()
     with pytest.raises(TimeoutError):
         wait_core_interfaces_recovered(
