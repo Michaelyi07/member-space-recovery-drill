@@ -60,7 +60,7 @@ SEED_OBJECTS = [
 
 def make_payload(key: str) -> bytes:
     """Deterministic fictional payload per object key."""
-    return f"fictional test payload for {key} #2954\n".encode("utf-8") * 3
+    return f"fictional test payload for {key}\n".encode("utf-8") * 3
 
 
 def seed_objects(session: Session, store: StorageBackend) -> list[AttachmentRecord]:

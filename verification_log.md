@@ -9,7 +9,7 @@ No wording such as "expected output" is used anywhere in this repository.
 Windows 11 (win32), bash (Git Bash)
 Python 3.13.14 (isolated venv)
 PostgreSQL 16.9 on 127.0.0.1:5433 (database: drill2954)
-Redis 5.0.14.1 (Windows port) on 127.0.0.1:6379
+Redis 5.0.14.1 (Windows port), port 6379
 sqlalchemy 2.1.10 | psycopg 3.3.9 | redis-py 8.2.0 | fastapi 0.165.2 | pytest 9.2.0 | alembic 1.20.1
 ```
 

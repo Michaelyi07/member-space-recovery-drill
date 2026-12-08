@@ -11,7 +11,7 @@ The drill:
 4. writes the drill record (markdown) with re-login impact scope.
 
 Usage:
-    python scripts/drill_redis_flush.py --base-url http://127.0.0.1:8451 --record out.md
+    python scripts/drill_redis_flush.py --record evidence/redis_flush_drill.md
 """
 from __future__ import annotations
 
