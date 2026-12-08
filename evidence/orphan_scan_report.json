@@ -1,6 +1,6 @@
 {
   "drill": "orphan_scan",
-  "executed_at": "2026-12-08T05:02:13.208308+00:00",
+  "executed_at": "2026-12-08T05:21:58.705104+00:00",
   "scan_is_read_only": true,
   "deletions_performed": 0,
   "orphan_classes": {

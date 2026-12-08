@@ -18,6 +18,13 @@ default 30 days) are no longer eligible for restore. This implements the
 on day 29 and correctly fails outside the window (verified by
 `tests/test_storage.py::test_out_of_lifecycle_restore_fails`).
 
+Version expiry itself is executed by the storage tier's lifecycle rule: in
+production the S3-compatible bucket runs a 30-day noncurrent-version
+expiration rule; the local drill store keeps every version on disk and
+restricts restore eligibility by the same window, so the drill reproduces
+the production recovery semantics without deleting anything behind the
+operator's back.
+
 ## Production integration point
 
 The drill uses `LocalVersionedStore` so the exercise runs without cloud

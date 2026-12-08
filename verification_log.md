@@ -59,7 +59,7 @@ Indexes:
 ```
 $ python -m pytest -q
 .....................                                                    [100%]
-21 passed in 9.66s
+21 passed in 12.89s
 ```
 
 ## 3. Object restore drill + orphan scan (AC 1 and AC 2)
@@ -76,14 +76,16 @@ Report excerpt (evidence/object_restore_report.md):
 
 ```
 # Object restore drill report
-- executed_at (UTC): 2026-12-08T05:02:13.186844+00:00
+- executed_at (UTC): 2026-12-08T05:21:58.674576+00:00
 - seed: 42
 - objects deleted: 20 / restored: 20 / success rate: 100%
 
 | object_key | category | original sha256 | restored sha256 | status | note |
 |---|---|---|---|---|---|
-| attachments/company-profile-b.pdf | attachment | 476a1526ab6cb5a2… | 476a1526ab6cb5a2… | RESTORED |  |
-| avatars/member-0001.png | avatar | 42442166b0092771… | 42442166b0092771… | RESTORED |  |
+| knowledge/sop-visitor-reception.md | knowledge | 557abb45b06976c3… | 557abb45b06976c3… | RESTORED |  |
+| avatars/member-0002.png | avatar | 8c18b71ec230b485… | 8c18b71ec230b485… | RESTORED |  |
+| knowledge/sop-visitor-reception-v7.md | knowledge | fa76889d373c4e82… | fa76889d373c4e82… | RESTORED |  |
+| posters/event-autumn-networking-v5.png | poster | f4845a8d7753cd34… | f4845a8d7753cd34… | RESTORED |  |
 | ... (20 rows, all RESTORED) |
 ```
 
@@ -96,7 +98,7 @@ cleaned): see evidence/orphan_scan_report.sample.json with
 
 ```
 $ python scripts/drill_redis_flush.py --record evidence/redis_flush_drill.md --json evidence/redis_flush_drill.json
-redis flush drill: recovery=0.409s budget=300s pass=True cache_rebuilt=1
+redis flush drill: recovery=0.255s budget=300s pass=True cache_rebuilt=1 persistence_appendonly=yes
 exit code: 0
 ```
 
@@ -104,16 +106,38 @@ Record (evidence/redis_flush_drill.md):
 
 ```
 # Redis flush drill record
-- flushed_at (UTC): 2026-12-08T05:02:16.410057+00:00
+- flushed_at (UTC): 2026-12-08T05:21:20.551950+00:00
 - flushed db size: 7 keys
-- recovery time: 0.409 s (budget 300 s)
+- recovery time: 0.255 s (budget 300 s)
 - pass criterion (core interfaces recovered within 5 minutes): PASS
+- persistence (non-discardable classes): appendonly=yes (enabled)
 - cache:* keys rebuilt automatically: 1
 
 ## Re-login impact scope
 - scope: all session:* holders
 - sessions lost: 2
 - user action: re-login required; rate_limit:* and queue:* must be re-seeded by their owning subsystems
+```
+
+The recovery measurement counts a core interface as recovered only when the
+member-profile probe returns 200 with the `X-Cache: rebuild` header, i.e.
+the cache-aside path has actually rebuilt the cache from the database after
+the flush — not merely any cached response.
+
+## 4b. Per-AC gates
+
+```
+$ python verify_gates.py
+[PASS] AC1: 20 deleted test objects fully restored, restored file hashes match originals (report attached)
+       4 passed in 5.97s
+[PASS] AC2: orphan scan outputs two orphan classes without any deletions (no deletion calls, with test coverage)
+       3 passed in 2.09s
+[PASS] AC3: Redis key classification table separates discardable/non-discardable; flush drill recovers core interfaces within 5 minutes
+       6 passed in 3.25s
+[PASS] AC4: annual drill plan lists items, roles, pass criteria for all four quarters
+       5 passed in 0.10s
+============================================================
+ALL GATES: PASS
 ```
 
 ## 5. Annual drill plan (AC 4)

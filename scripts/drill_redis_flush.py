@@ -51,8 +51,26 @@ def seed_keys(client: redis_py.Redis) -> dict:
     }
 
 
+def ensure_persistence(client: redis_py.Redis) -> dict:
+    """Enable and verify persistence for the non-discardable classes.
+
+    The drill target is the Redis instance named by REDIS_URL (a drill
+    instance, never production). AOF is switched on and the resulting config
+    is returned for the drill record.
+    """
+    current = client.config_get("appendonly") or {}
+    if current.get("appendonly") != "yes":
+        client.config_set("appendonly", "yes")
+    final = client.config_get("appendonly") or {}
+    return {
+        "appendonly": final.get("appendonly", "unknown"),
+        "enabled": final.get("appendonly") == "yes",
+    }
+
+
 def run_flush_drill(probe_client) -> dict:
     client = redis_py.Redis.from_url(config.REDIS_URL, decode_responses=True, protocol=2)
+    persistence = ensure_persistence(client)
     seeded = seed_keys(client)
 
     flush_at = datetime.now(timezone.utc)
@@ -67,6 +85,7 @@ def run_flush_drill(probe_client) -> dict:
     rebuilt_cache_keys = sum(1 for k in client.scan_iter("cache:*"))
     record = {
         "drill": "redis_flush",
+        "persistence": persistence,
         "flushed_at": flush_at.isoformat(),
         "flushed_db_size": flushed_keys,
         "seeded": seeded,
@@ -93,6 +112,8 @@ def render_markdown(record: dict) -> str:
         f"- flushed db size: {record['flushed_db_size']} keys",
         f"- recovery time: **{record['recovery_seconds']} s** (budget {record['budget_seconds']:.0f} s)",
         f"- pass criterion (core interfaces recovered within 5 minutes): **{'PASS' if record['pass'] else 'FAIL'}**",
+        f"- persistence (non-discardable classes): appendonly={record['persistence']['appendonly']} "
+        f"({'enabled' if record['persistence']['enabled'] else 'NOT ENABLED'})",
         f"- cache:* keys rebuilt automatically: {record['cache_keys_rebuilt']}",
         "",
         "## Re-login impact scope",
@@ -130,13 +151,14 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"redis flush drill: recovery={record['recovery_seconds']}s "
           f"budget={record['budget_seconds']:.0f}s pass={record['pass']} "
-          f"cache_rebuilt={record['cache_keys_rebuilt']}")
+          f"cache_rebuilt={record['cache_keys_rebuilt']} "
+          f"persistence_appendonly={record['persistence']['appendonly']}")
     if args.json_out:
         open(args.json_out, "w", encoding="utf-8").write(
             json.dumps(record, indent=2) + "\n")
     if args.record:
         open(args.record, "w", encoding="utf-8").write(render_markdown(record))
-    return 0 if record["pass"] else 4
+    return 0 if (record["pass"] and record["persistence"]["enabled"]) else 4
 
 
 if __name__ == "__main__":

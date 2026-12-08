@@ -99,7 +99,16 @@ def run_restore_drill(
         i += 1
 
     rng = random.Random(seed)
-    chosen = rng.sample(all_keys, count)
+    # Build a candidate pool twice the drill size so the rng.sample below is
+    # a genuine random selection (not degenerate "everything").
+    pool = list(all_keys)
+    i = 0
+    while len(pool) < 2 * count:
+        base, category = SEED_OBJECTS[i % len(SEED_OBJECTS)]
+        stem, dot, ext = base.rpartition(".")
+        pool.append((f"{stem}-c{i}{dot}{ext}", category))
+        i += 1
+    chosen = rng.sample(pool, count)
 
     rows = []
     for key, category in chosen:

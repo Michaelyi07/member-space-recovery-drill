@@ -1,28 +1,28 @@
 # Object restore drill report
 
-- executed_at (UTC): 2026-12-08T05:02:13.186844+00:00
+- executed_at (UTC): 2026-12-08T05:21:58.674576+00:00
 - seed: 42
 - objects deleted: 20 / restored: 20 / success rate: 100%
 
 | object_key | category | original sha256 | restored sha256 | status | note |
 |---|---|---|---|---|---|
-| attachments/company-profile-b.pdf | attachment | 476a1526ab6cb5a2… | 476a1526ab6cb5a2… | RESTORED |  |
-| avatars/member-0001.png | avatar | 42442166b0092771… | 42442166b0092771… | RESTORED |  |
-| knowledge/sop-fire-drill.md | knowledge | 8b95e9bf8ad97bb2… | 8b95e9bf8ad97bb2… | RESTORED |  |
-| knowledge/sop-visitor-reception.md | knowledge | 48dcf036b9835100… | 48dcf036b9835100… | RESTORED |  |
-| posters/event-investor-night-v6.png | poster | cc0f7356251a64aa… | cc0f7356251a64aa… | RESTORED |  |
-| attachments/company-profile-a.pdf | attachment | 3defcb1891830617… | 3defcb1891830617… | RESTORED |  |
-| avatars/member-0002-v1.png | avatar | 0f2f3596093efdde… | 0f2f3596093efdde… | RESTORED |  |
-| avatars/member-0002.png | avatar | 83a584238c13b25b… | 83a584238c13b25b… | RESTORED |  |
-| avatars/member-0001-v0.png | avatar | 7ca596641035499d… | 7ca596641035499d… | RESTORED |  |
-| knowledge/sop-visitor-reception-v7.md | knowledge | 301de46e3ac1e4d1… | 301de46e3ac1e4d1… | RESTORED |  |
-| attachments/company-profile-a-v2.pdf | attachment | 7d5fc5df6635e8df… | 7d5fc5df6635e8df… | RESTORED |  |
-| posters/event-investor-night.png | poster | be3bd62bc4d3e519… | be3bd62bc4d3e519… | RESTORED |  |
-| knowledge/sop-fire-drill-v8.md | knowledge | cf5c0ee1e3b9b045… | cf5c0ee1e3b9b045… | RESTORED |  |
-| posters/event-autumn-networking-v5.png | poster | a91cde4a006122e6… | a91cde4a006122e6… | RESTORED |  |
-| attachments/company-profile-b-v3.pdf | attachment | 41b9be8992c00d9c… | 41b9be8992c00d9c… | RESTORED |  |
-| knowledge/handbook-benefits.md | knowledge | 14d74a39cd668f07… | 14d74a39cd668f07… | RESTORED |  |
-| attachments/lease-agreement-2026.pdf | attachment | 8c26c0d94c10cc5b… | 8c26c0d94c10cc5b… | RESTORED |  |
-| attachments/lease-agreement-2026-v4.pdf | attachment | 2ab0de930d82f289… | 2ab0de930d82f289… | RESTORED |  |
-| posters/event-autumn-networking.png | poster | c87db8cd0b98b91a… | c87db8cd0b98b91a… | RESTORED |  |
-| knowledge/handbook-benefits-v9.md | knowledge | 8b06511c5daa3609… | 8b06511c5daa3609… | RESTORED |  |
+| knowledge/sop-visitor-reception.md | knowledge | 557abb45b06976c3… | 557abb45b06976c3… | RESTORED |  |
+| avatars/member-0002.png | avatar | 8c18b71ec230b485… | 8c18b71ec230b485… | RESTORED |  |
+| knowledge/sop-visitor-reception-v7.md | knowledge | fa76889d373c4e82… | fa76889d373c4e82… | RESTORED |  |
+| posters/event-autumn-networking-v5.png | poster | f4845a8d7753cd34… | f4845a8d7753cd34… | RESTORED |  |
+| attachments/lease-agreement-2026-v4.pdf | attachment | d9b055cdf9d9f743… | d9b055cdf9d9f743… | RESTORED |  |
+| knowledge/sop-fire-drill.md | knowledge | f67a2e33971a691d… | f67a2e33971a691d… | RESTORED |  |
+| posters/event-investor-night.png | poster | 367ea53ad9bd4456… | 367ea53ad9bd4456… | RESTORED |  |
+| posters/event-autumn-networking.png | poster | 501b5dc3014caa2f… | 501b5dc3014caa2f… | RESTORED |  |
+| knowledge/sop-visitor-reception-c7.md | knowledge | 6e2072caf7a7214c… | 6e2072caf7a7214c… | RESTORED |  |
+| knowledge/sop-fire-drill-c18.md | knowledge | 9e603ccfc8a4980b… | 9e603ccfc8a4980b… | RESTORED |  |
+| avatars/member-0001.png | avatar | 38d7b6fc1e24064a… | 38d7b6fc1e24064a… | RESTORED |  |
+| attachments/company-profile-a.pdf | attachment | da63615596573bd2… | da63615596573bd2… | RESTORED |  |
+| attachments/company-profile-b-c13.pdf | attachment | 0e36d7a86ed231a9… | 0e36d7a86ed231a9… | RESTORED |  |
+| knowledge/handbook-benefits-c19.md | knowledge | 30e2c2fb27c0bb7d… | 30e2c2fb27c0bb7d… | RESTORED |  |
+| posters/event-investor-night-v6.png | poster | 606afa8372ef7522… | 606afa8372ef7522… | RESTORED |  |
+| knowledge/handbook-benefits-v9.md | knowledge | ed212d84ba1b92b3… | ed212d84ba1b92b3… | RESTORED |  |
+| knowledge/handbook-benefits-c9.md | knowledge | 36485de7a6fc1158… | 36485de7a6fc1158… | RESTORED |  |
+| knowledge/sop-visitor-reception-c17.md | knowledge | a7c8c30c9935c6b9… | a7c8c30c9935c6b9… | RESTORED |  |
+| avatars/member-0002-c11.png | avatar | cbeda5936dbac3f8… | cbeda5936dbac3f8… | RESTORED |  |
+| avatars/member-0001-c0.png | avatar | a826abd63281f9e5… | a826abd63281f9e5… | RESTORED |  |

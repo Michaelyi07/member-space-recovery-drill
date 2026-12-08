@@ -122,7 +122,12 @@ def wait_core_interfaces_recovered(
         for name, fn in list(pending.items()):
             try:
                 resp = fn()
-                if resp.status_code == 200:
+                ok = resp.status_code == 200
+                if name == "member_profile":
+                    # recovery means the cache-aside path actually rebuilt the
+                    # cache after the flush, not just any cached response
+                    ok = ok and resp.headers.get("X-Cache") == "rebuild"
+                if ok:
                     del pending[name]
             except Exception:
                 pass
